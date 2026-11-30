@@ -1,6 +1,6 @@
-# 🌱 EcoMap — Diagnóstico Técnico e Arquitetural do Back-End
+# 🌱 EcoMap
 
-**Projeto Integrador — Diagnóstico Técnico e Arquitetural**
+**Projeto Integrador — Diagnóstico Técnico e Arquitetural do Back-End**
 
 **Equipe:**
 - André Paulo Feitosa
@@ -8,129 +8,75 @@
 
 **Repositório:** https://github.com/kazinmm/ecomap
 
----
+## 1. Sobre o projeto
 
-## 1. Visão Geral do Projeto
+O EcoMap é uma aplicação web que facilita a localização de pontos ecológicos em Anápolis, apresentando locais de coleta e descarte em um mapa interativo.
 
-O **EcoMap** é uma aplicação web desenvolvida com o objetivo de facilitar a localização e visualização de pontos ecológicos, permitindo que usuários encontrem locais relacionados à sustentabilidade e à preservação ambiental.
+O objetivo é facilitar o acesso a informações sobre esses locais e incentivar práticas sustentáveis.
 
-A solução utiliza um mapa interativo para apresentar os pontos ecológicos cadastrados.
+## 2. Tecnologias utilizadas
 
-### Papel do Back-End
-
-O Back-End é responsável por disponibilizar os dados dos pontos ecológicos por meio de uma API REST, permitindo que o Front-End consulte essas informações e as apresente de maneira visual no mapa.
-
----
-
-## 2. Stack Tecnológica
-
-O projeto utiliza as seguintes tecnologias:
-
-| Tecnologia | Finalidade |
+| Tecnologia | Utilização |
 |---|---|
-| Java | Linguagem de programação do Back-End |
-| Spring Boot | Desenvolvimento da aplicação e API REST |
-| Maven | Gerenciamento de dependências e construção do projeto |
-| HTML5 | Estrutura do Front-End |
-| CSS3 | Estilização da interface |
-| JavaScript | Interatividade e comunicação com a API |
-| Leaflet | Exibição do mapa interativo |
+| Java 25 | Desenvolvimento do Back-End |
+| Spring Boot | Construção da API REST |
+| Maven | Gerenciamento do projeto |
+| HTML, CSS e JavaScript | Desenvolvimento do Front-End |
+| Leaflet | Mapa interativo |
+| OpenStreetMap | Dados cartográficos |
 
-### Justificativa da escolha
+## 3. Arquitetura do Back-End
 
-A utilização do Java com Spring Boot permite desenvolver uma API organizada, modular e preparada para futuras expansões. O ecossistema Spring oferece recursos para criação de endpoints REST, gerenciamento de dependências e integração futura com bancos de dados.
+O Back-End foi desenvolvido em Java com Spring Boot, utilizando uma estrutura organizada em três componentes:
 
----
+- **Controller:** recebe as requisições HTTP.
+- **Service:** disponibiliza os dados dos pontos ecológicos.
+- **Model:** define os atributos de cada ponto.
 
-## 3. O que já foi implementado
+A comunicação com o Front-End acontece por meio de uma API REST.
 
-Nesta etapa, foram desenvolvidas as funcionalidades fundamentais para a comunicação entre o Back-End e o Front-End.
-
-### API REST
-
-Foi desenvolvido o endpoint:
+**Endpoint disponível:**
 
 `GET /api/pontos`
 
-Sua responsabilidade é disponibilizar a lista de pontos ecológicos em formato JSON para consumo pelo Front-End.
+A API retorna os pontos ecológicos em formato JSON. Atualmente, são disponibilizados três locais cadastrados no Service.
 
-### Arquitetura em camadas
+## 4. Funcionalidades
 
-O Back-End possui separação de responsabilidades por meio dos seguintes componentes:
+- Mapa interativo com Leaflet e OpenStreetMap.
+- Exibição dos pontos ecológicos cadastrados.
+- Localização do usuário pelo navegador.
+- Ordenação dos pontos pela distância aproximada.
+- Exibição de endereço e informações dos locais.
+- Consulta dos dados por meio da API REST.
 
-- **Controller:** recebe e gerencia as requisições HTTP.
-- **Model:** representa a estrutura dos pontos ecológicos.
-- **Service:** concentra a lógica de disponibilização dos dados.
+## 5. Matriz de Mapeamento de Conceitos
 
-### Integração com o Front-End
-
-O Front-End utiliza JavaScript e `fetch()` para realizar requisições à API, permitindo apresentar os pontos ecológicos no mapa e na interface.
-
----
-
-## 4. Matriz de Mapeamento de Conceitos
-
-A tabela abaixo apresenta o diagnóstico atual da aplicação, relacionando os conceitos estudados durante o semestre com sua implementação no Projeto Integrador.
-
-### 4.1 Arquitetura e comunicação
-
-| Conceito | Status | Evidência / Justificativa |
+| Conceito | Status | Aplicação no EcoMap |
 |---|---|---|
-| 1. Padrão Arquitetural (REST) | [X] Já utilizou | Implementação de API REST com comunicação HTTP/JSON e endpoint GET `/api/pontos`, mantendo Front-End e Back-End separados. |
-| 2. Semântica HTTP | [X] Já utilizou | Utilização do método GET para consulta dos pontos ecológicos, retornando status 200 em consultas bem-sucedidas. Métodos POST, PUT e DELETE ainda não foram implementados. |
-| 3. Integração Front-End e CORS | [ ] Já utilizou / [X] Vai utilizar | O Front-End realiza requisições utilizando fetch(). A configuração efetiva de CORS no Back-End deverá ser verificada e, caso ainda não esteja implementada, será configurada para permitir a comunicação entre as origens. |
-| 4. Clean Code e Arquitetura em Camadas | [X] Já utilizou | Separação de responsabilidades nos pacotes Controller, Model e Service. A camada Repository e DTOs serão avaliados na evolução da aplicação. |
-
-### 4.2 Persistência e segurança
-
-| Conceito | Status | Evidência / Justificativa |
-|---|---|---|
-| 5. Persistência de Dados (SQL / ORM / Migrations / Seed) | [X] Vai utilizar | Atualmente os pontos ecológicos são armazenados em memória no Service. Será implementado banco de dados relacional utilizando JPA/Hibernate, com Repository e carga inicial de dados. |
-| 6. Segurança: Hash de Senhas e JWT (AuthN) | [X] Não se aplica | A aplicação atualmente funciona como catálogo público de consulta, sem cadastro ou autenticação de usuários. |
-| 7. Controle de Acesso: RBAC e Proteção contra IDOR (AuthZ) | [X] Não se aplica | Não existem contas de usuários, perfis de acesso ou recursos privados que exijam controle de titularidade na versão atual. |
-
-### 4.3 Documentação e infraestrutura
-
-| Conceito | Status | Evidência / Justificativa |
-|---|---|---|
-| 8. Documentação Viva (OpenAPI / Swagger UI) | [X] Vai utilizar | Será adicionada documentação interativa com Swagger/OpenAPI para descrever e testar os endpoints da API. |
-| 9. Conteinerização (Docker) | [X] Vai utilizar | A aplicação atualmente é executada localmente com Maven e Spring Boot na porta 8080. Será criado Dockerfile e Docker Compose para facilitar a execução integrada com o banco de dados. |
-| 10. Produção, Governança e Observabilidade | [X] Vai utilizar | Atualmente são utilizados os logs padrão do Spring Boot/Tomcat. Estão planejados health checks, tratamento global de exceções e publicação da aplicação em ambiente de produção. |
-
----
-
-## 5. Roadmap Técnico
-
-Para a próxima etapa de desenvolvimento, foram definidas as seguintes prioridades:
-
-1. **Persistência:** implementar banco de dados relacional com Spring Data JPA e Hibernate.
-2. **Organização:** adicionar Repository e melhorar a separação de responsabilidades.
-3. **Documentação:** integrar Swagger/OpenAPI.
-4. **Infraestrutura:** criar Dockerfile e Docker Compose.
-5. **Confiabilidade:** implementar tratamento global de exceções e monitoramento.
-6. **Publicação:** preparar a aplicação para execução em ambiente de produção.
-
----
+| 1. Arquitetura REST | [X] Já Utilizado | API REST com endpoint `GET /api/pontos` e retorno JSON. |
+| 2. Semântica HTTP | [X] Já Utilizado | Requisições GET e retorno HTTP 200 nas consultas bem-sucedidas. |
+| 3. Integração e CORS | [X] Já Utilizado | Integração por `fetch()` e configuração `@CrossOrigin(origins = "*")` no Controller. |
+| 4. Clean Code e Camadas | [X] Já Utilizado | Separação entre Controller, Service e Model, com injeção de dependência. |
+| 5. Persistência de Dados | [X] Vamos Utilizar | Os pontos são disponibilizados pelo Service. A persistência será feita com banco relacional e JPA/Hibernate. |
+| 6. Hash de Senhas e JWT | [X] Não se Aplica | O sistema possui consulta pública, sem autenticação de usuários. |
+| 7. RBAC e IDOR | [X] Não se Aplica | Não existem áreas privadas ou perfis de usuários na aplicação atual. |
+| 8. OpenAPI / Swagger | [X] Vamos Utilizar | Planejada a documentação dos endpoints da API. |
+| 9. Docker | [X] Vamos Utilizar | Planejada a conteinerização da aplicação. |
+| 10. Observabilidade | [X] Vamos Utilizar | Planejada a implementação de monitoramento e health checks. |
 
 ## 6. Desafio Técnico
 
-Um dos desafios do desenvolvimento é estruturar a integração entre o Front-End e o Back-End, garantindo que os dados disponibilizados pela API sejam corretamente consumidos e apresentados no mapa.
+Durante o desenvolvimento, foi considerada a utilização da API do Google Maps para localizar pontos ecológicos. Entretanto, essa alternativa poderia gerar custos após o limite de utilização.
 
-Outro ponto importante é a evolução do armazenamento em memória para uma estrutura persistente, permitindo que os pontos ecológicos sejam mantidos mesmo após reinicializações da aplicação.
+Para manter o projeto acessível e evitar essa dependência, optamos por utilizar Leaflet e OpenStreetMap na construção do mapa interativo.
 
-Esses desafios orientam as próximas etapas do desenvolvimento e a evolução arquitetural do projeto.
+## 7. Considerações finais
 
----
+O EcoMap já possui uma API REST integrada ao Front-End e um mapa interativo com recursos de localização e visualização de pontos ecológicos.
 
-## 7. Considerações Finais
-
-O diagnóstico demonstra que o EcoMap já possui uma estrutura inicial de Back-End baseada em API REST, com comunicação entre as camadas e organização básica do código.
-
-Entretanto, ainda existem melhorias importantes para tornar a aplicação mais robusta, escalável e preparada para a entrega final.
-
-O roadmap definido busca aplicar os conceitos estudados durante o semestre de maneira progressiva, respeitando as necessidades e o escopo do Projeto Integrador.
+A estrutura atual permite demonstrar a comunicação entre as tecnologias e aplicar conceitos de arquitetura, integração e desenvolvimento Back-End estudados durante o semestre.
 
 ---
 
 **Projeto Integrador — EcoMap**
-
